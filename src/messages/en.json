@@ -12,7 +12,8 @@
     "subtitle": "Information systems engineer & full-stack developer",
     "availability": "Available for a job, remote work or freelance missions.",
     "hire": "Hire me",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "photoPlaceholder": "your photo here"
   },
   "stats": {
     "degree": "Master ISI",
@@ -21,7 +22,22 @@
   },
   "projects": {
     "title": "Projects",
-    "subtitle": "A selection of my work."
+    "subtitle": "A selection of my work.",
+    "shotPlaceholder": "your screenshot here"
+  },
+  "project": {
+    "back": "← All projects",
+    "role": "Role",
+    "year": "Year",
+    "tech": "Technologies",
+    "problem": "The problem",
+    "solution": "The solution",
+    "schema": "Database schema",
+    "schemaSoon": "The schema will be added here.",
+    "screens": "Screenshots",
+    "screensSoon": "Screenshots will be added here.",
+    "demo": "View demo",
+    "code": "View code"
   },
   "footer": {
     "title": "Let’s work together",

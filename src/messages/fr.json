@@ -12,7 +12,8 @@
     "subtitle": "Ingénieure systèmes d’information & développeuse full-stack",
     "availability": "Disponible pour un poste, du remote ou des missions freelance.",
     "hire": "Me recruter",
-    "cv": "Télécharger mon CV"
+    "cv": "Télécharger mon CV",
+    "photoPlaceholder": "ta photo ici"
   },
   "stats": {
     "degree": "Master ISI",
@@ -21,7 +22,22 @@
   },
   "projects": {
     "title": "Projets",
-    "subtitle": "Une sélection de mes réalisations."
+    "subtitle": "Une sélection de mes réalisations.",
+    "shotPlaceholder": "ta capture d’écran ici"
+  },
+  "project": {
+    "back": "← Tous les projets",
+    "role": "Rôle",
+    "year": "Année",
+    "tech": "Technologies",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "schema": "Schéma de base de données",
+    "schemaSoon": "Le schéma sera ajouté ici.",
+    "screens": "Captures d’écran",
+    "screensSoon": "Les captures seront ajoutées ici.",
+    "demo": "Voir la démo",
+    "code": "Voir le code"
   },
   "footer": {
     "title": "Travaillons ensemble",

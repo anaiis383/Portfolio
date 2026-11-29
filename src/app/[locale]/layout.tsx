@@ -12,7 +12,9 @@ const sora = Sora({
   variable: "--font-sora",
   display: "swap",
 });
-
+import "@/styles/components.css";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -52,8 +54,13 @@ export default async function LocaleLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
-      </body>
+        <NextIntlClientProvider>
+          <div className="wrap">
+            <Header />
+            {children}
+            <Footer />
+          </div>
+        </NextIntlClientProvider>      </body>
     </html>
   );
 }
