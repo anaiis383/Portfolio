@@ -46,5 +46,19 @@
   "footer": {
     "title": "Travaillons ensemble",
     "button": "Me contacter"
+  },
+      "contact": {
+    "title": "Contact",
+    "subtitle": "Un poste, du remote ou une mission : écrivez-moi.",
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Merci ! Votre message a bien été envoyé, je vous répondrai rapidement.",
+    "errRequired": "Tous les champs sont obligatoires.",
+    "errEmail": "Cette adresse e-mail ne semble pas valide.",
+    "errLength": "Un des champs est trop long.",
+    "errServer": "L’envoi a échoué. Veuillez réessayer dans un instant."
   }
 }

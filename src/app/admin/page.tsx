@@ -17,7 +17,10 @@ async function Dashboard() {
     .from("projects")
     .select("id,slug,title_fr,year,published,sort_order")
     .order("sort_order");
-
+  const { count: unread } = await supabase
+    .from("messages")
+    .select("*", { count: "exact", head: true })
+    .eq("read", false);
   return (
     <>
       <div className="admin-head">
@@ -27,6 +30,11 @@ async function Dashboard() {
         </form>
       </div>
       <p>Connectée en tant que <strong>{String(data.claims.email ?? "")}</strong></p>
+            <p>
+        <Link href="/admin/messages" className="btn o s">
+          Messages{unread ? ` (${unread} nouveau${unread > 1 ? "x" : ""})` : ""}
+        </Link>
+      </p>
 
       <div className="admin-head">
         <h2 className="h2" style={{ margin: 0 }}>Projets</h2>

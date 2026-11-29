@@ -30,7 +30,7 @@ export default async function Hero() {
         </div>
 
         <div className="cta">
-          <Link className="btn" href="/#contact">{t("hire")}</Link>
+          <Link className="btn" href="/contact">{t("hire")}</Link>
           <a className="btn o" href={site.cv}>{t("cv")}</a>
         </div>
       </div>

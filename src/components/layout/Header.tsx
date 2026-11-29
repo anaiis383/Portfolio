@@ -12,10 +12,10 @@ export default async function Header() {
       <nav className="nav">
         <Link href="/">{t("nav.home")}</Link>
         <Link href="/#projets">{t("nav.projects")}</Link>
-        <Link href="/#contact">{t("nav.contact")}</Link>
+        <Link href="/contact">{t("nav.contact")}</Link>
         <LocaleToggle />
         <ThemeToggle />
-        <Link href="/#contact" className="btn s">{t("hero.hire")}</Link>
+        <Link href="/contact" className="btn s">{t("hero.hire")}</Link>
       </nav>
     </header>
   );

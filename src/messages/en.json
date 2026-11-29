@@ -46,5 +46,19 @@
   "footer": {
     "title": "Let’s work together",
     "button": "Contact me"
+  },
+    "contact": {
+    "title": "Contact",
+    "subtitle": "A job, remote work or a mission: write to me.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "success": "Thank you! Your message has been sent, I’ll reply soon.",
+    "errRequired": "All fields are required.",
+    "errEmail": "This email address doesn’t look valid.",
+    "errLength": "One of the fields is too long.",
+    "errServer": "Sending failed. Please try again in a moment."
   }
 }
