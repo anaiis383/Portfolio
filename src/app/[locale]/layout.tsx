@@ -47,6 +47,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      data-scroll-behavior="smooth"
       className={`${sora.variable} ${mono.variable}`}
       suppressHydrationWarning
     >

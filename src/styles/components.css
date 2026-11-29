@@ -97,3 +97,8 @@
 @media (prefers-reduced-motion: reduce) {
   .ring { animation: none; }
 }
+/* ===== Filtres de projets ===== */
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.fchip { font-size: 0.72rem; padding: 0.35rem 0.85rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--glass); color: var(--fg); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.fchip:hover { border-color: var(--lav); }
+.fchip[aria-pressed="true"] { background: var(--lav); color: var(--on); border-color: var(--lav); }

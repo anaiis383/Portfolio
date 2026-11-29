@@ -3,19 +3,24 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { getProject, projects, type Locale } from "@/data/projects";
-
+import { getProject, getProjects, type Locale } from "@/lib/projects";
+export const instant = false;
 type Params = Promise<{ locale: string; slug: string }>;
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const projects = await getProjects();
   return routing.locales.flatMap((locale) =>
     projects.map((p) => ({ locale, slug: p.slug })),
   );
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Params;
+}): Promise<Metadata> {
   const { locale, slug } = await params;
-  const p = getProject(slug);
+  const p = await getProject(slug);
   if (!p) return {};
   return { title: `${p.title[locale as Locale]} – Anais Fellahi` };
 }
@@ -25,30 +30,47 @@ export default async function ProjectPage({ params }: { params: Params }) {
   setRequestLocale(locale);
   const l = locale as Locale;
 
-  const p = getProject(slug);
+  const p = await getProject(slug);
   if (!p) notFound();
 
   const t = await getTranslations("project");
 
   return (
     <article className="detail">
-      <Link href="/#projets" className="back">{t("back")}</Link>
+      <Link href="/#projets" className="back">
+        {t("back")}
+      </Link>
       <h1 className="title-grad">{p.title[l]}</h1>
 
       <div className="meta">
-        <p><span className="mono">{t("role")}</span><br />{p.role[l]}</p>
-        <p><span className="mono">{t("year")}</span><br />{p.year}</p>
+        <p>
+          <span className="mono">{t("role")}</span>
+          <br />
+          {p.role[l]}
+        </p>
+        {p.year && (
+          <p>
+            <span className="mono">{t("year")}</span>
+            <br />
+            {p.year}
+          </p>
+        )}
       </div>
 
       <h2 className="mini mono">{t("tech")}</h2>
       <ul className="tags">
         {p.tech.map((x) => (
-          <li key={x} className="tag mono">{x}</li>
+          <li key={x} className="tag mono">
+            {x}
+          </li>
         ))}
       </ul>
 
       <div className="detail-shot">
-        <div className="shot" style={{ ["--g1" as string]: p.g[0], ["--g2" as string]: p.g[1] }} />
+        <div
+          className="shot"
+          style={{ ["--g1" as string]: p.g[0], ["--g2" as string]: p.g[1] }}
+        />
       </div>
 
       <section className="block">
@@ -69,8 +91,16 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </section>
 
       <div className="cta">
-        {p.demo && <a className="btn" href={p.demo} target="_blank" rel="noopener noreferrer">{t("demo")}</a>}
-        {p.code && <a className="btn o" href={p.code} target="_blank" rel="noopener noreferrer">{t("code")}</a>}
+        {p.demo && (
+          <a className="btn" href={p.demo} target="_blank" rel="noopener noreferrer">
+            {t("demo")}
+          </a>
+        )}
+        {p.code && (
+          <a className="btn o" href={p.code} target="_blank" rel="noopener noreferrer">
+            {t("code")}
+          </a>
+        )}
       </div>
     </article>
   );

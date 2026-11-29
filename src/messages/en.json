@@ -23,7 +23,11 @@
   "projects": {
     "title": "Projects",
     "subtitle": "A selection of my work.",
-    "shotPlaceholder": "your screenshot here"
+    "shotPlaceholder": "your screenshot here",
+    "filterAll": "All",
+    "filterTech": "Filter by technology or year",
+    "filterYear": "Year",
+    "empty": "No project matches this filter."
   },
   "project": {
     "back": "← All projects",

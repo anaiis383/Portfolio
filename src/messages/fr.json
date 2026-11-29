@@ -23,7 +23,11 @@
   "projects": {
     "title": "Projets",
     "subtitle": "Une sélection de mes réalisations.",
-    "shotPlaceholder": "ta capture d’écran ici"
+    "shotPlaceholder": "ta capture d’écran ici",
+    "filterAll": "Tous",
+    "filterTech": "Filtrer par technologie ou par année",
+    "filterYear": "Année",
+    "empty": "Aucun projet ne correspond à ce filtre."
   },
   "project": {
     "back": "← Tous les projets",
