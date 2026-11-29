@@ -110,3 +110,19 @@
 .field input, .field textarea, .field select { font: inherit; padding: 0.7rem 0.9rem; border-radius: 0.7rem; border: 1px solid var(--edge); background: var(--bg2); color: var(--fg); }
 .form-error { color: #d6455d; font-size: 0.85rem; margin: 0 0 1rem; }
 .btn:disabled { opacity: 0.6; cursor: wait; }
+/* ===== Admin : liste et formulaires ===== */
+.admin-wrap.wide { max-width: 56rem; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 0; border-bottom: 1px solid var(--edge); }
+.row:last-child { border-bottom: 0; }
+.row-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.badge { font-family: var(--font-mono), monospace; font-size: 0.65rem; padding: 0.15rem 0.55rem; border: 1px solid var(--edge); border-radius: 99px; color: var(--mute); }
+.badge.on { color: var(--lav); border-color: var(--lav); }
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 1rem; }
+.field textarea { resize: vertical; }
+.field input[type="color"] { padding: 0.2rem; height: 2.6rem; cursor: pointer; }
+.hint { color: var(--mute); font-size: 0.72rem; }
+.check { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; cursor: pointer; }
+.form-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
