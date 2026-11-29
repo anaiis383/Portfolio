@@ -1,0 +1,182 @@
+/* ===== Variables : thème sombre (signature, par défaut) ===== */
+:root {
+  color-scheme: dark;
+  --bg: #0e0a13;
+  --bg2: #17101f;
+  --fg: #eceaf2;
+  --mute: #9d93ae;
+  --lav: #b8a3f0;
+  --lav2: #e6e0f0;
+  --deep: #7a5fbf;
+  --moka: #c9a58a;
+  --glass: rgba(184, 163, 240, 0.07);
+  --edge: rgba(184, 163, 240, 0.22);
+  --on: #140c20; /* texte des boutons */
+  --chipbg: rgba(23, 16, 31, 0.7);
+  --discend: rgba(14, 10, 19, 0.9);
+  --sil1: #e6e0f0;
+  --sil2: #7a5fbf;
+  --halo: rgba(122, 95, 191, 0.35);
+  --halo2: rgba(184, 163, 240, 0.12);
+  --grid: rgba(184, 163, 240, 0.06);
+}
+
+/* ===== Thème clair : si l'appareil est en clair (et pas de choix manuel sombre) ===== */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f3f0fa;
+    --bg2: #ffffff;
+    --fg: #1e1530;
+    --mute: #5f5578;
+    --lav: #6b4fd0;
+    --lav2: #4b3a7a;
+    --deep: #4a2fa0;
+    --moka: #8a5e3c;
+    --glass: rgba(122, 95, 191, 0.09);
+    --edge: rgba(107, 79, 208, 0.3);
+    --on: #ffffff;
+    --chipbg: rgba(255, 255, 255, 0.75);
+    --discend: rgba(243, 240, 250, 0.92);
+    --sil1: #9b84dd;
+    --sil2: #4b3a7a;
+  }
+}
+
+/* ===== Thème clair : choix manuel via le bouton ===== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f0fa;
+  --bg2: #ffffff;
+  --fg: #1e1530;
+  --mute: #5f5578;
+  --lav: #6b4fd0;
+  --lav2: #4b3a7a;
+  --deep: #4a2fa0;
+  --moka: #8a5e3c;
+  --glass: rgba(122, 95, 191, 0.09);
+  --edge: rgba(107, 79, 208, 0.3);
+  --on: #ffffff;
+  --chipbg: rgba(255, 255, 255, 0.75);
+  --discend: rgba(243, 240, 250, 0.92);
+  --sil1: #9b84dd;
+  --sil2: #4b3a7a;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(60rem 40rem at 85% -5%, var(--halo), transparent 60%),
+    radial-gradient(40rem 30rem at -5% 40%, var(--halo2), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sora), system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  overflow-x: hidden;
+    min-height: 100vh;
+  background-repeat: no-repeat;
+}
+
+/* Grille fine qui s'estompe vers les bords */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 75%);
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lav);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+/* ===== Titre en dégradé ===== */
+.title-grad {
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 3.3rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.2rem;
+  background: linear-gradient(120deg, var(--lav2), var(--lav) 55%, var(--deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--lav);
+  background: linear-gradient(135deg, var(--lav), var(--deep));
+  color: var(--on);
+  box-shadow: 0 0 28px rgba(184, 163, 240, 0.35);
+  transition: box-shadow 0.3s;
+}
+.btn:hover {
+  box-shadow: 0 0 36px rgba(184, 163, 240, 0.6);
+}
+.btn.o {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--edge);
+  box-shadow: none;
+}
+
+/* Petits boutons techniques (thème, langue) */
+.tog {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  background: var(--glass);
+  color: var(--fg);
+  border: 1px solid var(--edge);
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+/* ===== Mouvement réduit ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
