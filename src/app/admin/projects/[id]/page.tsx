@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { createClient } from "@/lib/supabase-server";
 import ProjectForm, { type ProjectFormData } from "@/components/admin/ProjectForm";
+import ImageManager from "@/components/admin/ImageManager";
 
 async function Content({ params }: { params: Promise<{ id: string }> }) {
   await connection();
@@ -15,8 +16,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
 
   const { data } = await supabase
     .from("projects")
-    .select("*, project_technologies(technologies(name))")
-    .eq("id", id)
+    .select("*, project_technologies(technologies(name)), project_images(id,url,caption_fr,caption_en,sort_order)")    .eq("id", id)
     .maybeSingle();
   if (!data) notFound();
 
@@ -24,7 +24,10 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
     .map((x: { technologies: { name: string } | null }) => x.technologies?.name)
     .filter(Boolean)
     .join(", ");
-
+  const images = [...(data.project_images ?? [])].sort(
+    (a: { sort_order: number | null }, b: { sort_order: number | null }) =>
+      (a.sort_order ?? 0) - (b.sort_order ?? 0),
+  );
   const project: ProjectFormData = {
     id: data.id,
     slug: data.slug ?? "",
@@ -50,6 +53,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
     <>
       <h1 className="title-grad">Modifier le projet</h1>
       <ProjectForm project={project} />
+      <ImageManager projectId={data.id} cover={data.cover_image ?? null} images={images} />
     </>
   );
 }

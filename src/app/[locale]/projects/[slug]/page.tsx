@@ -67,15 +67,32 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </ul>
 
       <div className="detail-shot">
-        <div
-          className="shot"
-          style={{ ["--g1" as string]: p.g[0], ["--g2" as string]: p.g[1] }}
-        />
+        {p.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.cover} alt={p.title[l]} className="detail-img" />
+        ) : (
+          <div
+            className="shot"
+            style={{ ["--g1" as string]: p.g[0], ["--g2" as string]: p.g[1] }}
+          />
+        )}
       </div>
 
       <section className="block">
-        <h2>{t("problem")}</h2>
-        <p>{p.problem[l]}</p>
+        <h2>{t("screens")}</h2>
+        {p.images.length === 0 ? (
+          <p>{t("screensSoon")}</p>
+        ) : (
+          <div className="gallery">
+            {p.images.map((im) => (
+              <figure key={im.url} className="figure">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={im.url} alt={im.caption[l] || p.title[l]} loading="lazy" />
+                {im.caption[l] && <figcaption className="mono">{im.caption[l]}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
       <section className="block">
         <h2>{t("solution")}</h2>

@@ -13,6 +13,7 @@ export default async function ProjectsSection() {
     tech: p.tech,
     year: p.year,
     g: p.g,
+    cover: p.cover,
   }));
 
   return (

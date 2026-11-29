@@ -9,6 +9,7 @@ type Item = {
   tech: string[];
   year: number | null;
   g: [string, string];
+  cover: string | null;
 };
 
 type Props = {
@@ -79,6 +80,7 @@ export default function ProjectsGallery({ items, placeholder, labels }: Props) {
               title={p.title}
               tech={p.tech}
               g={p.g}
+              cover={p.cover}
               placeholder={placeholder}
             />
           ))}

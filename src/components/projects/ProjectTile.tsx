@@ -8,10 +8,11 @@ type Props = {
   title: string;
   tech: string[];
   g: [string, string];
+  cover: string | null;
   placeholder: string;
 };
 
-export default function ProjectTile({ slug, title, tech, g, placeholder }: Props) {
+export default function ProjectTile({ slug, title, tech, g, cover, placeholder }: Props) {
   const onMove = (e: PointerEvent<HTMLAnchorElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -25,7 +26,12 @@ export default function ProjectTile({ slug, title, tech, g, placeholder }: Props
       onPointerMove={onMove}
       style={{ "--g1": g[0], "--g2": g[1] } as CSSProperties}
     >
-      <div className="shot" data-ph={placeholder} />
+      <div className={cover ? "shot has-img" : "shot"} data-ph={placeholder}>
+        {cover && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className="shot-img" src={cover} alt="" loading="lazy" />
+        )}
+      </div>
       <div className="cap">
         <div>
           <h3>{title}</h3>

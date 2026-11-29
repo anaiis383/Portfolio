@@ -126,3 +126,34 @@
 .check { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; cursor: pointer; }
 .form-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+/* ===== Images de projets ===== */
+.shot.has-img::before, .shot.has-img::after { display: none; }
+.shot-img { position: absolute; left: 12%; top: 16%; width: 96%; height: 96%; object-fit: cover; object-position: top left; border: 1px solid var(--edge); border-radius: 0.9rem; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: rgba(14,10,19,.55); }
+.detail-img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.figure { margin: 0; }
+.figure img { width: 100%; height: auto; display: block; border: 1px solid var(--edge); border-radius: 0.9rem; }
+.figure figcaption { margin-top: 0.4rem; font-size: 0.72rem; color: var(--mute); }
+
+/* Admin : images */
+.thumb { width: 6rem; height: 4rem; object-fit: cover; border: 1px solid var(--edge); border-radius: 0.5rem; }
+.thumb.big { width: 100%; max-width: 24rem; height: auto; aspect-ratio: 16 / 10; margin-bottom: 0.8rem; }
+.img-line { display: flex; gap: 0.8rem; align-items: center; }
+.img-actions { display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+/* Bandeau plus lisible quand la tuile a une capture */
+.tile:has(.has-img) .cap { background: rgba(14, 10, 19, 0.82); }
+/* Tuile avec capture : toute la photo visible, au-dessus du bandeau */
+.shot.has-img { background: linear-gradient(145deg, var(--g1), var(--g2)); }
+.shot-img {
+  left: 0.8rem;
+  top: 0.8rem;
+  width: calc(100% - 1.6rem);
+  height: calc(100% - 6.6rem);
+  object-fit: contain;
+  object-position: center;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+}
