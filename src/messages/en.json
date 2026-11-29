@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "notes": "Notes",
+    "background": "Background",
+    "contact": "Contact"
+  },
+  "hero": {
+    "hi": "Hi, I’m",
+    "title": "I design information systems, from the database to the interface.",
+    "subtitle": "Information systems engineer & full-stack developer",
+    "availability": "Available for a job, remote work or freelance missions.",
+    "hire": "Hire me",
+    "cv": "Download CV"
+  },
+  "stats": {
+    "degree": "Master ISI",
+    "projects": "Projects done",
+    "languages": "Languages"
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A selection of my work."
+  },
+  "footer": {
+    "title": "Let’s work together",
+    "button": "Contact me"
+  }
+}

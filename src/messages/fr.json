@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "projects": "Projets",
+    "notes": "Notes",
+    "background": "Parcours",
+    "contact": "Contact"
+  },
+  "hero": {
+    "hi": "Bonjour, je suis",
+    "title": "Je conçois des systèmes d’information, de la base de données à l’interface.",
+    "subtitle": "Ingénieure systèmes d’information & développeuse full-stack",
+    "availability": "Disponible pour un poste, du remote ou des missions freelance.",
+    "hire": "Me recruter",
+    "cv": "Télécharger mon CV"
+  },
+  "stats": {
+    "degree": "Master ISI",
+    "projects": "Projets réalisés",
+    "languages": "Langues"
+  },
+  "projects": {
+    "title": "Projets",
+    "subtitle": "Une sélection de mes réalisations."
+  },
+  "footer": {
+    "title": "Travaillons ensemble",
+    "button": "Me contacter"
+  }
+}
