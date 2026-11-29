@@ -161,3 +161,5 @@
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .msg-text { white-space: pre-wrap; margin: 0.6rem 0 0; }
 .row.msg { align-items: flex-start; }
+/* Portrait */
+.disc .portrait { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }

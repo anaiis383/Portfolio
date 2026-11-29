@@ -39,17 +39,31 @@ export default async function Hero() {
         <div className="ring"><i /></div>
         <div className="ring b"><i /></div>
         <div className="disc">
-          <span className="ph mono">{t("photoPlaceholder")}</span>
-          <svg viewBox="0 0 200 220" aria-hidden="true">
-            <defs>
-              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" style={{ stopColor: "var(--sil1)" }} />
-                <stop offset="1" style={{ stopColor: "var(--sil2)" }} />
-              </linearGradient>
-            </defs>
-            <circle cx="100" cy="82" r="42" fill="url(#g)" opacity=".9" />
-            <path d="M12 220c4-50 40-78 88-78s84 28 88 78z" fill="url(#g)" opacity=".75" />
-          </svg>
+          {site.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="portrait"
+              src={site.photo}
+              alt={site.name}
+              width={900}
+              height={900}
+              fetchPriority="high"
+            />
+          ) : (
+            <>
+              <span className="ph mono">{t("photoPlaceholder")}</span>
+              <svg viewBox="0 0 200 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" style={{ stopColor: "var(--sil1)" }} />
+                    <stop offset="1" style={{ stopColor: "var(--sil2)" }} />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="82" r="42" fill="url(#g)" opacity=".9" />
+                <path d="M12 220c4-50 40-78 88-78s84 28 88 78z" fill="url(#g)" opacity=".75" />
+              </svg>
+            </>
+          )}
         </div>
         <span className="chip mono c1">full-stack</span>
         <span className="chip mono c2">master ISI</span>
