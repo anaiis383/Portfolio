@@ -102,3 +102,11 @@
 .fchip { font-size: 0.72rem; padding: 0.35rem 0.85rem; border: 1px solid var(--edge); border-radius: 99px; background: var(--glass); color: var(--fg); cursor: pointer; transition: background 0.2s, color 0.2s; }
 .fchip:hover { border-color: var(--lav); }
 .fchip[aria-pressed="true"] { background: var(--lav); color: var(--on); border-color: var(--lav); }
+/* ===== Admin ===== */
+.admin-wrap { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem; position: relative; }
+.admin-card { border: 1px solid var(--edge); background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 1.2rem; padding: 1.5rem; }
+.field { display: grid; gap: 0.35rem; margin-bottom: 1rem; }
+.field label { font-size: 0.75rem; color: var(--mute); }
+.field input, .field textarea, .field select { font: inherit; padding: 0.7rem 0.9rem; border-radius: 0.7rem; border: 1px solid var(--edge); background: var(--bg2); color: var(--fg); }
+.form-error { color: #d6455d; font-size: 0.85rem; margin: 0 0 1rem; }
+.btn:disabled { opacity: 0.6; cursor: wait; }
