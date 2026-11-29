@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getProject, getProjects, type Locale } from "@/lib/projects";
-export const instant = false;
+
 type Params = Promise<{ locale: string; slug: string }>;
 
 export async function generateStaticParams() {
@@ -22,7 +22,15 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const p = await getProject(slug);
   if (!p) return {};
-  return { title: `${p.title[locale as Locale]} – Anais Fellahi` };
+  const l = locale as Locale;
+  return {
+    title: p.title[l],
+    description: p.problem[l] || undefined,
+    alternates: {
+      canonical: `/${locale}/projects/${slug}`,
+      languages: { fr: `/fr/projects/${slug}`, en: `/en/projects/${slug}` },
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Params }) {
@@ -79,20 +87,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </div>
 
       <section className="block">
-        <h2>{t("screens")}</h2>
-        {p.images.length === 0 ? (
-          <p>{t("screensSoon")}</p>
-        ) : (
-          <div className="gallery">
-            {p.images.map((im) => (
-              <figure key={im.url} className="figure">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={im.url} alt={im.caption[l] || p.title[l]} loading="lazy" />
-                {im.caption[l] && <figcaption className="mono">{im.caption[l]}</figcaption>}
-              </figure>
-            ))}
-          </div>
-        )}
+        <h2>{t("problem")}</h2>
+        <p>{p.problem[l]}</p>
       </section>
       <section className="block">
         <h2>{t("solution")}</h2>
@@ -104,7 +100,21 @@ export default async function ProjectPage({ params }: { params: Params }) {
       </section>
       <section className="block">
         <h2>{t("screens")}</h2>
-        <p>{t("screensSoon")}</p>
+        {p.images.length === 0 ? (
+          <p>{t("screensSoon")}</p>
+        ) : (
+          <div className="gallery">
+            {p.images.map((im) => (
+              <figure key={im.url} className="figure">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={im.url} alt={im.caption[l] || p.title[l]} loading="lazy" />
+                {im.caption[l] && (
+                  <figcaption className="mono">{im.caption[l]}</figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
 
       <div className="cta">

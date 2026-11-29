@@ -4,7 +4,11 @@
     "projects": "Projects",
     "notes": "Notes",
     "background": "Background",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Main navigation",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content"
   },
   "hero": {
     "hi": "Hi, I’m",
@@ -47,7 +51,7 @@
     "title": "Let’s work together",
     "button": "Contact me"
   },
-    "contact": {
+  "contact": {
     "title": "Contact",
     "subtitle": "A job, remote work or a mission: write to me.",
     "name": "Name",
@@ -60,5 +64,9 @@
     "errEmail": "This email address doesn’t look valid.",
     "errLength": "One of the fields is too long.",
     "errServer": "Sending failed. Please try again in a moment."
+  },
+  "meta": {
+    "title": "Anais Fellahi – Information systems engineer & full-stack developer",
+    "description": "I design information systems, from the database to the interface. Portfolio, projects and contact."
   }
 }

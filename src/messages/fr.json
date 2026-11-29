@@ -4,7 +4,11 @@
     "projects": "Projets",
     "notes": "Notes",
     "background": "Parcours",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Navigation principale",
+    "menu": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "skip": "Aller au contenu"
   },
   "hero": {
     "hi": "Bonjour, je suis",
@@ -47,7 +51,7 @@
     "title": "Travaillons ensemble",
     "button": "Me contacter"
   },
-      "contact": {
+  "contact": {
     "title": "Contact",
     "subtitle": "Un poste, du remote ou une mission : écrivez-moi.",
     "name": "Nom",
@@ -60,5 +64,9 @@
     "errEmail": "Cette adresse e-mail ne semble pas valide.",
     "errLength": "Un des champs est trop long.",
     "errServer": "L’envoi a échoué. Veuillez réessayer dans un instant."
+  },
+  "meta": {
+    "title": "Anais Fellahi – Ingénieure systèmes d’information & développeuse full-stack",
+    "description": "Je conçois des systèmes d’information, de la base de données à l’interface. Portfolio, projets et contact."
   }
 }
